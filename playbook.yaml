@@ -1,0 +1,30 @@
+# Ansible playbook
+- name: "Install apache of servers"
+  hosts: "webserver"
+  become: yes
+  tasks:
+  - name: "Install apache"
+    apt:
+     name: apache2
+     state: latest
+     update_cache: yes
+  - name: "Start and Enable"
+    systemd:
+     name: apache2
+     state: started
+     enabled: yes
+
+- name: "Install mysql in db server"
+  hosts: "dbserver"
+  become: yes
+  tasks:
+  - name: "Install Mysql"
+    apt: 
+     name: mysql-server
+     state: latest
+     update_cache: yes
+  - name: "start and enable mysql"
+    systemd:
+     name: mysql
+     state: started
+     enabled: yes

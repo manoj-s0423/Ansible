@@ -1,0 +1,9 @@
+- name: "Play to copy file to manage nodes"
+  hosts: "webserver"
+  become: yes
+  tasks:
+  - name: "copy app.jar to /mnt"
+    copy: 
+      src: /tmp/app.jar
+      dest: /mnt
+      mode: 666

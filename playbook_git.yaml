@@ -1,0 +1,23 @@
+- name: "Cloning git repo in server"
+  hosts: "webserver"
+  become: yes
+  tasks:
+  - name: "Install apache2 in webserver"
+    apt:
+      name: apache2
+      state: latest
+      update_cache: yes
+  - name: "Install git in webserver"
+    apt:
+      name: git
+      state: latest
+      update_cache: yes
+  - name: "Cloning git repo"
+    git:
+      repo: "https://github.com/manoj-s0423/slides-app.git"
+      dest: var/www/html
+  - name: "Start and enable service of apache2"
+    systemd:
+      name: apache2
+      state: restarted
+      enabled: yes

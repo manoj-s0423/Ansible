@@ -1,0 +1,5 @@
+- name: "Play to execute the role"
+  hosts: "webserver"
+  become: yes
+  roles: 
+  - deploy_app
